@@ -1,0 +1,26 @@
+{
+  "name": "RTSP Server",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+
+  // ポートをホストOSに公開
+  "runArgs": [
+    "--publish=8554:8554",
+    "--publish=1935:1935"
+  ],
+
+  // コンテナ起動後にmediamtxを実行
+  "postStartCommand": "/app/mediamtx",
+
+  // VSCodeのターミナルをbashに設定
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      },
+      "extensions": []
+    }
+  }
+}
